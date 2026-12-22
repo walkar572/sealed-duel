@@ -43,7 +43,7 @@ export default function App() {
   return (
     <div className="mx-auto flex min-h-dvh max-w-6xl flex-col gap-6 px-4 pt-5 pb-20">
       <header className="flex items-center justify-between">
-        <h1 className="font-display text-4xl text-gold sm:text-5xl">Sealed Duel</h1>
+        <h1 className="font-display font-bold text-4xl text-gold sm:text-5xl">Sealed Duel</h1>
         <button className="btn flex items-center gap-2" onClick={() => setSettingsOpen(true)}>
           <Gear size={20} aria-hidden /> Settings
         </button>
@@ -66,7 +66,7 @@ export default function App() {
             {played ? (
               <>
                 <motion.p
-                  className={`font-display text-6xl leading-none ${result > 0 ? 'text-gold' : ''}`}
+                  className={`font-display font-bold text-6xl leading-none ${result > 0 ? 'text-gold' : ''}`}
                   initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ delay: 0.5 }}
                 >
                   {verdicts[result]}
@@ -85,7 +85,7 @@ export default function App() {
               initial={false} animate={{ rotateY: played ? 180 : 0 }} transition={{ duration: 0.6 }}
             >
               <div className="card-back absolute inset-0 grid place-items-center rounded-xl border-4 border-ivory shadow-lg shadow-black/40 backface-hidden">
-                <span className="grid size-20 place-items-center rounded-full bg-gold font-display text-2xl text-ink">sealed</span>
+                <span className="grid size-20 place-items-center rounded-full bg-gold font-display font-bold text-2xl text-ink">sealed</span>
               </div>
               <div className="absolute inset-0 rotate-y-180 backface-hidden">
                 {played && <Card name={moves[round!.move]} number={round!.move + 1} />}
@@ -100,7 +100,7 @@ export default function App() {
           <dd className="self-center font-mono text-sm break-all">{round?.hmac}</dd>
           <dt className="font-bold">Key</dt>
           <dd className="self-center font-mono text-sm break-all">{played ? round!.key : 'revealed after your move'}</dd>
-          <dd className="col-span-2 text-base text-ivory/80">
+          <dd className="col-span-2 text-sm text-ivory/80">
             {played ? (
               <>
                 HMAC-SHA256 of “{moves[round!.move]}” with this key must equal the HMAC you saw before your move.{' '}

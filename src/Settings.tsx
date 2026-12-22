@@ -14,7 +14,7 @@ function Row({ item, number, onRename, onRemove }: { item: Item; number: number;
       <span className="cursor-grab touch-none p-1 active:cursor-grabbing" title="Drag to reorder" onPointerDown={e => controls.start(e)}>
         <GripVertical size={20} aria-hidden />
       </span>
-      <span className="w-7 text-right font-display text-xl text-ruby">{number}</span>
+      <span className="w-7 text-right font-display font-bold text-xl text-ruby">{number}</span>
       <input
         className="min-w-0 grow rounded border border-ink/20 bg-white px-2 py-1" aria-label={`Name of move ${number}`}
         value={item.name} maxLength={30} onChange={e => onRename(e.target.value)}
@@ -44,7 +44,7 @@ export default function Settings({ moves, onSave, onClose }: { moves: string[]; 
       ref={dialog} onCancel={onClose} aria-labelledby="settings-title"
       className="m-auto max-h-[90dvh] w-[min(32rem,94vw)] flex-col gap-4 rounded-2xl border-2 border-gold bg-felt-dark p-5 text-ivory backdrop:bg-black/60 open:flex"
     >
-      <h2 id="settings-title" className="font-display text-3xl text-gold">Moves</h2>
+      <h2 id="settings-title" className="font-display font-bold text-3xl text-gold">Moves</h2>
       <p>
         The order sets the rules. The list is a circle: each move loses to the next {half === 1 ? 'one' : half} and beats the
         previous {half === 1 ? 'one' : half}. Drag moves to change what beats what.

@@ -41,7 +41,7 @@ export default function Oracle({ moves }: { moves: string[] }) {
       className="fixed right-4 bottom-4 flex h-[min(28rem,80dvh)] w-[min(22rem,92vw)] flex-col gap-3 rounded-2xl border-2 border-gold bg-felt-dark p-4 shadow-2xl shadow-black/60"
     >
       <div className="flex items-center justify-between">
-        <h2 className="font-display text-2xl text-gold">The Oracle</h2>
+        <h2 className="font-display font-bold text-2xl text-gold">The Oracle</h2>
         <button className="cursor-pointer rounded p-1 hover:bg-ivory/10" aria-label="Close the Oracle" onClick={() => setOpen(false)}>
           <X size={22} aria-hidden />
         </button>

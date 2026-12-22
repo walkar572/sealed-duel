@@ -1,7 +1,4 @@
 @import 'tailwindcss';
-@import '@fontsource/grenze-gotisch/600.css';
-@import '@fontsource/alegreya-sans/400.css';
-@import '@fontsource/alegreya-sans/700.css';
 
 @theme {
   --color-felt: #12463a;
@@ -10,8 +7,9 @@
   --color-ink: #221b17;
   --color-ruby: #a8232b;
   --color-gold: #e8b946;
-  --font-sans: 'Alegreya Sans', sans-serif;
-  --font-display: 'Grenze Gotisch', 'Alegreya Sans', serif;
+  --font-sans: Arial, sans-serif;
+  --font-display: 'Times New Roman', serif;
+  --font-mono: Arial, sans-serif;
 }
 
 @layer base {
