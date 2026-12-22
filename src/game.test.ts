@@ -53,10 +53,11 @@ test('settings validation', () => {
 })
 
 test('built-in answers', () => {
-  expect(answer('Does Paper beat Rock?', classic)).toBe('Yes, Paper beats Rock.')
-  expect(answer('does rock beat paper?', classic)).toBe('No, Paper beats Rock.')
+  expect(answer('Does Paper beat Rock?', classic)).toBe('Paper beats Rock.')
+  expect(answer('does rock beat paper?', classic)).toBe('Paper beats Rock.')
+  expect(answer('Does Rock lose to Paper?', classic)).toBe('Paper beats Rock.')
   expect(answer('What move wins against Osiris?', ['Osiris', 'Fire', 'Golden Osiris'])).toBe('Osiris beats Golden Osiris and loses to Fire.')
-  expect(answer('Does Golden Osiris beat Fire?', ['Osiris', 'Fire', 'Golden Osiris'])).toBe('Yes, Golden Osiris beats Fire.')
+  expect(answer('Does Golden Osiris beat Fire?', ['Osiris', 'Fire', 'Golden Osiris'])).toBe('Golden Osiris beats Fire.')
   expect(answer('Is a Rocket any good?', classic)).toMatch('at random')
   expect(answer('What is the best strategy?', classic)).toMatch('at random')
 })

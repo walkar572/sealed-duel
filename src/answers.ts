@@ -18,7 +18,7 @@ function findMoves(question: string, moves: string[]) {
 export function answer(question: string, moves: string[]) {
   const [a, b] = findMoves(question, moves)
   if (b !== undefined) {
-    return outcome(a, b, moves.length) > 0 ? `Yes, ${moves[a]} beats ${moves[b]}.` : `No, ${moves[b]} beats ${moves[a]}.`
+    return outcome(a, b, moves.length) > 0 ? `${moves[a]} beats ${moves[b]}.` : `${moves[b]} beats ${moves[a]}.`
   }
   if (a !== undefined) {
     return `${moves[a]} beats ${opponents(moves, a, 1).join(', ')} and loses to ${opponents(moves, a, -1).join(', ')}.`
