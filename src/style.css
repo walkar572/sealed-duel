@@ -1,0 +1,40 @@
+@import 'tailwindcss';
+@import '@fontsource/grenze-gotisch/600.css';
+@import '@fontsource/alegreya-sans/400.css';
+@import '@fontsource/alegreya-sans/700.css';
+
+@theme {
+  --color-felt: #12463a;
+  --color-felt-dark: #0a2b24;
+  --color-ivory: #f6efdd;
+  --color-ink: #221b17;
+  --color-ruby: #a8232b;
+  --color-gold: #e8b946;
+  --font-sans: 'Alegreya Sans', sans-serif;
+  --font-display: 'Grenze Gotisch', 'Alegreya Sans', serif;
+}
+
+@layer base {
+  html { @apply scheme-dark; }
+  body {
+    @apply bg-felt-dark text-ivory font-sans text-lg;
+    background-image: radial-gradient(ellipse at 50% 30%, var(--color-felt), var(--color-felt-dark) 75%);
+    background-attachment: fixed;
+  }
+  :focus-visible { @apply outline-3 outline-offset-3 outline-gold; }
+}
+
+@utility btn {
+  @apply cursor-pointer rounded-lg border-2 border-ivory/40 px-4 py-1.5 font-bold transition-colors hover:border-ivory hover:bg-ivory/10
+    disabled:cursor-not-allowed disabled:opacity-40;
+}
+@utility btn-gold {
+  @apply cursor-pointer rounded-lg border-2 border-gold bg-gold px-5 py-1.5 font-bold text-ink transition-colors hover:bg-ivory hover:border-ivory
+    disabled:cursor-not-allowed disabled:opacity-40;
+}
+@utility card-back {
+  background:
+    repeating-linear-gradient(45deg, transparent 0 9px, #f6efdd40 9px 10px),
+    repeating-linear-gradient(-45deg, transparent 0 9px, #f6efdd40 9px 10px),
+    var(--color-ruby);
+}
