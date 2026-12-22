@@ -2,6 +2,8 @@
 
 Rock, paper, scissors against the computer, with any odd number of moves and a proof that the computer does not cheat.
 
+**Play: https://walkar572.github.io/sealed-duel/**
+
 ## How it works
 
 - **Rules.** The moves form a circle in the order set in Settings. Each move beats the half before it and loses to the half after it: with `Rock, Paper, Scissors`, Paper beats Rock. The whole rule is `outcome` in [src/game.ts](src/game.ts).
@@ -29,6 +31,8 @@ npm test
 
 ## Deploying
 
-Import the repository into Vercel and set the `ANTHROPIC_API_KEY` environment variable for the Oracle ([api/ask.ts](api/ask.ts)). Without the key, or on static hosting, the Oracle answers from the rules with simple built-in replies ([src/answers.ts](src/answers.ts)).
+Every push to `main` is tested, built and published to GitHub Pages.
+
+For Oracle answers from a language model, import the repository into Vercel and set the `ANTHROPIC_API_KEY` environment variable ([api/ask.ts](api/ask.ts)). Without the key, or on static hosting, the Oracle answers from the rules with simple built-in replies ([src/answers.ts](src/answers.ts)).
 
 Built with React, TypeScript, Tailwind CSS and Vite.
